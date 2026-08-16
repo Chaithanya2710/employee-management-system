@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Employee Management System</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <div class="logo-icon">E</div>
+
+                <div>
+                    <h2>Emplyo</h2>
+                    <span>Management</span>
+                </div>
+            </div>
+
+
+            <nav>
+
+                <p class="nav-title">MAIN MENU</p>
+
+                <a href="#" class="nav-item active">
+                    <span>▦</span>
+                    Dashboard
+                </a>
+
+                <a href="#employees" class="nav-item">
+                    <span>♙</span>
+                    Employees
+                </a>
+
+                <p class="nav-title">SYSTEM</p>
+
+                <a href="#" class="nav-item">
+                    <span>⚙</span>
+                    Settings
+                </a>
+
+            </nav>
+
+
+            <div class="sidebar-bottom">
+
+                <div class="help-card">
+
+                    <div class="help-icon">?</div>
+
+                    <div>
+                        <strong>Need help?</strong>
+                        <p>Contact administrator</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <div class="main-content">
+
+            <!-- TOP BAR -->
+            <header class="topbar">
+
+                <div>
+                    <p class="welcome-small">Welcome back 👋</p>
+                    <h1>Dashboard</h1>
+                </div>
+
+
+                <div class="topbar-right">
+
+                    <button class="notification-btn">
+                        🔔
+                        <span></span>
+                    </button>
+
+                    <div class="profile">
+
+                        <div class="avatar">
+                            A
+                        </div>
+
+                        <div class="profile-info">
+                            <strong>Administrator</strong>
+                            <small>Admin</small>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <main>
+
+                <!-- STATISTICS -->
+                <section class="stats-grid">
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon blue">
+                            👥
+                        </div>
+
+                        <div class="stat-content">
+                            <span>Total Employees</span>
+                            <h2 id="totalEmployees">0</h2>
+                            <small>Active employees</small>
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon purple">
+                            💻
+                        </div>
+
+                        <div class="stat-content">
+                            <span>IT Department</span>
+                            <h2 id="itEmployees">0</h2>
+                            <small>Employees in IT</small>
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon orange">
+                            👔
+                        </div>
+
+                        <div class="stat-content">
+                            <span>HR Department</span>
+                            <h2 id="hrEmployees">0</h2>
+                            <small>Employees in HR</small>
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon green">
+                            💰
+                        </div>
+
+                        <div class="stat-content">
+                            <span>Total Payroll</span>
+                            <h2 id="totalPayroll">₹0</h2>
+                            <small>Monthly salary</small>
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- EMPLOYEE SECTION -->
+                <section class="employee-section" id="employees">
+
+                    <div class="employee-header">
+
+                        <div>
+                            <h2>Employees</h2>
+                            <p>Manage your organization's employees</p>
+                        </div>
+
+
+                        <button
+                            id="addEmployeeBtn"
+                            class="primary-btn"
+                        >
+                            <span>+</span>
+                            Add Employee
+                        </button>
+
+                    </div>
+
+
+                    <!-- SEARCH / FILTER -->
+                    <div class="toolbar">
+
+                        <div class="search-box">
+
+                            <span>🔍</span>
+
+                            <input
+                                type="text"
+                                id="searchInput"
+                                placeholder="Search by name, email or employee ID..."
+                            >
+
+                        </div>
+
+
+                        <select id="departmentFilter">
+
+                            <option value="all">
+                                All Departments
+                            </option>
+
+                            <option value="IT">
+                                IT
+                            </option>
+
+                            <option value="HR">
+                                HR
+                            </option>
+
+                            <option value="Finance">
+                                Finance
+                            </option>
+
+                            <option value="Marketing">
+                                Marketing
+                            </option>
+
+                            <option value="Operations">
+                                Operations
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- TABLE -->
+                    <div class="table-wrapper">
+
+                        <table>
+
+                            <thead>
+
+                                <tr>
+                                    <th>EMPLOYEE</th>
+                                    <th>DEPARTMENT</th>
+                                    <th>DESIGNATION</th>
+                                    <th>EMAIL</th>
+                                    <th>SALARY</th>
+                                    <th>ACTIONS</th>
+                                </tr>
+
+                            </thead>
+
+
+                            <tbody id="employeeTableBody">
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+
+                    <div
+                        id="emptyState"
+                        class="empty-state hidden"
+                    >
+                        <div>👥</div>
+                        <h3>No employees found</h3>
+                        <p>Try changing your search or filter.</p>
+                    </div>
+
+                </section>
+
+
+                <!-- FORM -->
+                <section
+                    id="employeeFormSection"
+                    class="modal-overlay hidden"
+                >
+
+                    <div class="modal">
+
+                        <div class="modal-header">
+
+                            <div>
+                                <h2 id="formTitle">
+                                    Add Employee
+                                </h2>
+
+                                <p>
+                                    Enter employee information below
+                                </p>
+                            </div>
+
+                            <button
+                                id="cancelBtn"
+                                class="close-btn"
+                                type="button"
+                            >
+                                ×
+                            </button>
+
+                        </div>
+
+
+                        <form id="employeeForm">
+
+                            <div class="form-grid">
+
+                                <div class="form-group">
+
+                                    <label>
+                                        Employee ID
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="employee_id"
+                                        placeholder="EMP001"
+                                        required
+                                    >
+
+                                </div>
+
+
+                                <div class="form-group">
+
+                                    <label>
+                                        Full Name
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="name"
+                                        placeholder="John Doe"
+                                        required
+                                    >
+
+                                </div>
+
+
+                                <div class="form-group">
+
+                                    <label>
+                                        Email
+                                    </label>
+
+                                    <input
+                                        type="email"
+                                        id="email"
+                                        placeholder="john@example.com"
+                                        required
+                                    >
+
+                                </div>
+
+
+                                <div class="form-group">
+
+                                    <label>
+                                        Department
+                                    </label>
+
+                                    <select
+                                        id="department"
+                                        required
+                                    >
+
+                                        <option value="">
+                                            Select department
+                                        </option>
+
+                                        <option value="IT">
+                                            IT
+                                        </option>
+
+                                        <option value="HR">
+                                            HR
+                                        </option>
+
+                                        <option value="Finance">
+                                            Finance
+                                        </option>
+
+                                        <option value="Marketing">
+                                            Marketing
+                                        </option>
+
+                                        <option value="Operations">
+                                            Operations
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+
+                                <div class="form-group">
+
+                                    <label>
+                                        Designation
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="designation"
+                                        placeholder="Software Engineer"
+                                        required
+                                    >
+
+                                </div>
+
+
+                                <div class="form-group">
+
+                                    <label>
+                                        Salary
+                                    </label>
+
+                                    <input
+                                        type="number"
+                                        id="salary"
+                                        placeholder="60000"
+                                        required
+                                    >
+
+                                </div>
+
+
+                                <div class="form-group full-width">
+
+                                    <label>
+                                        Joining Date
+                                    </label>
+
+                                    <input
+                                        type="date"
+                                        id="joining_date"
+                                        required
+                                    >
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="form-actions">
+
+                                <button
+                                    type="button"
+                                    id="cancelFormBtn"
+                                    class="secondary-btn"
+                                >
+                                    Cancel
+                                </button>
+
+                                <button
+                                    type="submit"
+                                    class="primary-btn"
+                                >
+                                    Save Employee
+                                </button>
+
+                            </div>
+
+                        </form>
+
+                    </div>
+
+                </section>
+
+            </main>
+
+        </div>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
